@@ -146,9 +146,38 @@
     color:rgba(242,235,223,.3);font-weight:300;
   }
   .sign .n{margin-top:8px;font-size:13px;letter-spacing:.32em;color:rgba(255,226,190,.45);}
+
+  /* 开场视频 */
+  #intro{
+    position:fixed;inset:0;z-index:9;background:#0e1420;
+    display:flex;align-items:center;justify-content:center;
+    transition:opacity 1s ease;overflow:hidden;
+  }
+  #intro.off{opacity:0;pointer-events:none;}
+  #intro video{width:100%;height:100%;object-fit:cover;background:#0e1420;}
+  #intro .skip{
+    position:absolute;right:16px;bottom:22px;
+    font-size:12px;letter-spacing:.16em;
+    color:rgba(255,235,215,.62);
+    padding:6px 12px;border:1px solid rgba(255,226,190,.22);border-radius:20px;
+    background:rgba(0,0,0,.18);backdrop-filter:blur(4px);
+  }
+  #intro .snd{
+    position:absolute;left:16px;bottom:22px;
+    font-size:16px;padding:6px 10px;border-radius:20px;
+    color:rgba(255,235,215,.75);
+    border:1px solid rgba(255,226,190,.22);background:rgba(0,0,0,.18);
+    backdrop-filter:blur(4px);
+  }
+  body.locked{overflow:hidden;}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="intro">
+  <video id="bv" src="bear.mp4" muted playsinline autoplay preload="auto"></video>
+  <div class="snd" id="snd" onclick="toggleSound(event)">🔇</div>
+  <div class="skip" onclick="closeIntro()">点一下跳过</div>
+</div>
 <div class="bg"></div>
 <div class="stars" id="stars"></div>
 <canvas id="snow"></canvas>
@@ -290,6 +319,26 @@
   function openRP(){
     const rp = document.getElementById('rp');
     rp.classList.add('open');
+  }
+  // 开场视频
+  const intro = document.getElementById('intro');
+  const bv = document.getElementById('bv');
+  let introClosed = false;
+  function closeIntro(){
+    if (introClosed) return;
+    introClosed = true;
+    intro.classList.add('off');
+    document.body.classList.remove('locked');
+    setTimeout(() => { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 1100);
+  }
+  bv.addEventListener('ended', closeIntro);
+  bv.addEventListener('error', closeIntro);
+  setTimeout(() => { if (bv.paused) bv.play().catch(() => {}); }, 300);
+  function toggleSound(e){
+    e.stopPropagation();
+    bv.muted = !bv.muted;
+    document.getElementById('snd').textContent = bv.muted ? '🔇' : '🔊';
+    if (!bv.muted) bv.play().catch(() => {});
   }
 </script>
 </body>
