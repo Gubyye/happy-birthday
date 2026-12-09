@@ -174,7 +174,7 @@
 </head>
 <body class="locked">
 <div id="intro">
-  <video id="bv" src="bear.mp4" muted playsinline autoplay preload="auto"></video>
+  <video id="bv" src="bear_lite.mp4" muted playsinline autoplay preload="auto"></video>
   <div class="snd" id="snd" onclick="toggleSound(event)">🔇</div>
   <div class="skip" onclick="closeIntro()">点一下跳过</div>
 </div>
@@ -275,7 +275,9 @@
       a: Math.random() * 0.10 + 0.07
     });
   }
+  window.__introOn = true;
   function loop(){
+    if (window.__introOn) { requestAnimationFrame(loop); return; }
     ctx.clearRect(0, 0, W, H);
     for (const g of glyphs) {
       g.y += g.vy;
@@ -328,12 +330,14 @@
     if (introClosed) return;
     introClosed = true;
     intro.classList.add('off');
+    window.__introOn = false;
     document.body.classList.remove('locked');
     setTimeout(() => { if (intro.parentNode) intro.parentNode.removeChild(intro); }, 1100);
   }
   bv.addEventListener('ended', closeIntro);
   bv.addEventListener('error', closeIntro);
   setTimeout(() => { if (bv.paused) bv.play().catch(() => {}); }, 300);
+  setTimeout(closeIntro, 20000);
   function toggleSound(e){
     e.stopPropagation();
     bv.muted = !bv.muted;
