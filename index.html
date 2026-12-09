@@ -67,23 +67,24 @@
 
   .dash{width:46px;height:1px;margin:26px auto 0;background:rgba(255,226,190,.4);}
 
-  /* 路径 */
-  .trail{margin-top:52px;position:relative;padding-left:0;}
+  /* 路径·左右交错 */
+  .trail{margin-top:54px;position:relative;}
   .trail:before{
-    content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;
-    background:linear-gradient(to bottom,rgba(255,226,190,0),rgba(255,226,190,.35),rgba(255,226,190,.35),rgba(255,226,190,0));
+    content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;
+    background:linear-gradient(to bottom,rgba(255,226,190,0),rgba(255,226,190,.32),rgba(255,226,190,.32),rgba(255,226,190,0));
     transform:translateX(-50%);z-index:0;
   }
-
   .stop{
-    position:relative;z-index:1;margin-bottom:40px;
+    position:relative;z-index:1;width:50%;margin-bottom:50px;
     opacity:0;transform:translateY(22px);
     transition:opacity .9s ease, transform .9s ease;
   }
   .stop.in{opacity:1;transform:translateY(0);}
   .stop:last-child{margin-bottom:0;}
-
+  .stop.l{padding-right:42px;text-align:right;}
+  .stop.r{margin-left:50%;padding-left:42px;text-align:left;}
   .stop .ic{
+    position:absolute;top:1px;
     display:inline-flex;align-items:center;justify-content:center;
     width:52px;height:52px;border-radius:50%;
     background:rgba(255,255,255,.07);
@@ -92,9 +93,11 @@
     box-shadow:0 0 26px rgba(255,205,150,.14);
     backdrop-filter:blur(3px);
   }
+  .stop.l .ic{right:-26px;}
+  .stop.r .ic{left:-26px;}
   .stop .cap{
-    margin-top:12px;font-size:14.5px;line-height:1.95;letter-spacing:.04em;
-    color:rgba(242,235,223,.85);font-weight:300;
+    margin-top:4px;padding-top:4px;font-size:13.5px;line-height:2;letter-spacing:.03em;
+    color:rgba(242,235,223,.82);font-weight:300;
   }
   .stop .cap b{color:rgba(255,226,190,.95);font-weight:500;}
 
@@ -158,25 +161,25 @@
 
   <div class="trail">
 
-    <div class="stop">
+    <div class="stop l">
       <div class="ic">🐘</div>
       <div class="cap">那年生日，<b>宜家的大象</b>。<br>放在那儿好多年了。</div>
     </div>
-
-    <div class="stop">
+    <div class="stop r">
       <div class="ic">⌚</div>
       <div class="cap"><b>DW 的手镯</b>。<br>你一只，我一只。</div>
     </div>
 
-    <div class="stop">
+    <div class="stop l">
       <div class="ic">🌊</div>
       <div class="cap"><b>三亚、青岛</b>的海是真蓝。<br>照片我还存着。</div>
     </div>
-
-    <div class="stop">
+    <div class="stop r">
       <div class="ic">🇬🇧</div>
       <div class="cap">你叫我去英国找你。<br><b>我一直没去成，但都记着呢。</b></div>
     </div>
+
+  </div>
 
   </div>
 
@@ -232,8 +235,34 @@
       a: Math.random() * 0.55 + 0.3
     });
   }
+  // 飘落的细小图案（大象、手镯、贝壳、星）
+  const glyphChars = ['🐘', '⌚', '🐚', '✦', '✧'];
+  const glyphs = [];
+  for (let i = 0; i < 14; i++) {
+    glyphs.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      size: Math.random() * 8 + 8,
+      vy: Math.random() * 0.22 + 0.12,
+      vx: Math.random() * 0.14 - 0.07,
+      ch: glyphChars[Math.floor(Math.random() * glyphChars.length)],
+      a: Math.random() * 0.10 + 0.07
+    });
+  }
   function loop(){
     ctx.clearRect(0, 0, W, H);
+    for (const g of glyphs) {
+      g.y += g.vy;
+      g.x += g.vx;
+      if (g.y > H + 24) { g.y = -24; g.x = Math.random() * W; }
+      if (g.x < -24) g.x = W + 24;
+      if (g.x > W + 24) g.x = -24;
+      ctx.globalAlpha = g.a;
+      ctx.font = g.size + 'px serif';
+      ctx.fillStyle = '#ffe9c8';
+      ctx.fillText(g.ch, g.x, g.y);
+      ctx.globalAlpha = 1;
+    }
     for (const f of flakes) {
       f.y += f.vy;
       f.x += f.vx;
