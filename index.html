@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生日快乐</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#0b1018;
+    color:#f2ebdf;
+    min-height:100vh;
+    overflow-x:hidden;overflow-y:auto;
+    position:relative;
+  }
+
+  .bg{position:fixed;inset:-12%;z-index:0;
+    background:
+      radial-gradient(circle at 22% 14%, rgba(66,86,148,.45), rgba(66,86,148,0) 48%),
+      radial-gradient(circle at 82% 82%, rgba(150,95,110,.28), rgba(150,95,110,0) 46%),
+      linear-gradient(180deg,#141c2e 0%,#0d1119 55%,#0b1018 100%);
+    animation:drift 30s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{transform:scale(1) translate(0,0);}
+    100%{transform:scale(1.08) translate(-1.5%,1.5%);}
+  }
+
+  .stars{position:fixed;inset:0;z-index:1;pointer-events:none;}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:tw ease-in-out infinite;}
+  @keyframes tw{0%,100%{opacity:.08;}50%{opacity:.75;}}
+
+  #snow{position:fixed;inset:0;z-index:2;pointer-events:none;}
+
+  .page{
+    position:relative;z-index:3;
+    width:100%;max-width:460px;margin:0 auto;
+    padding:64px 30px 80px;text-align:center;
+  }
+
+  .cake{font-size:44px;line-height:1;display:inline-block;
+    animation:sway 4s ease-in-out infinite;margin-bottom:20px;}
+  @keyframes sway{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
+
+  h1{
+    font-size:33px;letter-spacing:7px;font-weight:600;
+    background:linear-gradient(95deg,#ffe7c4,#ffcf94,#ffe7c4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 40px rgba(255,200,140,.22);
+    padding-left:7px;margin-bottom:14px;
+  }
+  .who{font-size:14px;letter-spacing:.3em;color:rgba(255,226,190,.6);}
+
+  .dash{width:46px;height:1px;margin:26px auto 0;background:rgba(255,226,190,.4);}
+
+  /* 路径 */
+  .trail{margin-top:52px;position:relative;padding-left:0;}
+  .trail:before{
+    content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;
+    background:linear-gradient(to bottom,rgba(255,226,190,0),rgba(255,226,190,.35),rgba(255,226,190,.35),rgba(255,226,190,0));
+    transform:translateX(-50%);z-index:0;
+  }
+
+  .stop{
+    position:relative;z-index:1;margin-bottom:40px;
+    opacity:0;transform:translateY(22px);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  .stop.in{opacity:1;transform:translateY(0);}
+  .stop:last-child{margin-bottom:0;}
+
+  .stop .ic{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:52px;height:52px;border-radius:50%;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,226,190,.22);
+    font-size:24px;line-height:1;
+    box-shadow:0 0 26px rgba(255,205,150,.14);
+    backdrop-filter:blur(3px);
+  }
+  .stop .cap{
+    margin-top:12px;font-size:14.5px;line-height:1.95;letter-spacing:.04em;
+    color:rgba(242,235,223,.85);font-weight:300;
+  }
+  .stop .cap b{color:rgba(255,226,190,.95);font-weight:500;}
+
+  /* 红包 */
+  .rpbox{margin-top:56px;}
+  .rp{
+    display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+    width:132px;height:170px;border-radius:12px;
+    background:linear-gradient(160deg,#d94a44,#b3362f);
+    box-shadow:0 16px 40px rgba(190,60,50,.35), inset 0 0 0 1px rgba(255,255,255,.12);
+    cursor:pointer;position:relative;overflow:hidden;
+    transition:transform .25s ease;
+    animation:rub 2.6s ease-in-out infinite;
+  }
+  @keyframes rub{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  .rp:active{transform:scale(.96);}
+  .rp .flap{
+    position:absolute;top:0;left:0;right:0;height:52%;
+    background:linear-gradient(180deg,#e2574f,#c94339);
+    border-bottom-left-radius:60px 26px;border-bottom-right-radius:60px 26px;
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .rp .seal{
+    position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);
+    width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ffe6a8,#e0b25a);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:#8c2a22;box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .rp .lb{
+    position:absolute;bottom:20px;left:0;right:0;
+    font-size:12.5px;letter-spacing:.18em;color:rgba(255,235,225,.9);
+  }
+  .rp .money{
+    margin-top:34px;font-size:22px;letter-spacing:.05em;
+    color:rgba(255,215,200,.95);font-weight:500;
+    opacity:0;transition:opacity .6s ease .15s;
+  }
+  .rp.open .money{opacity:1;}
+
+  .rphint{margin-top:18px;font-size:12.5px;line-height:1.9;letter-spacing:.06em;
+    color:rgba(242,235,223,.42);}
+
+  .sign{
+    margin-top:60px;font-size:12.5px;letter-spacing:.24em;
+    color:rgba(242,235,223,.3);font-weight:300;
+  }
+  .sign .n{margin-top:8px;font-size:13px;letter-spacing:.32em;color:rgba(255,226,190,.45);}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="stars" id="stars"></div>
+<canvas id="snow"></canvas>
+
+<div class="page">
+  <div class="cake">🎂</div>
+  <h1>生日快乐</h1>
+  <div class="who">胡博雅</div>
+  <div class="dash"></div>
+
+  <div class="trail">
+
+    <div class="stop">
+      <div class="ic">🐘</div>
+      <div class="cap">那年生日，我们互送了一头<b>宜家的大象</b>。<br>放在那儿好多年了。</div>
+    </div>
+
+    <div class="stop">
+      <div class="ic">⌚</div>
+      <div class="cap">后来又互送<b>DW 的手镯</b>。<br>你一只，我一只。</div>
+    </div>
+
+    <div class="stop">
+      <div class="ic">🌊</div>
+      <div class="cap">三亚那次，海是真蓝。<br>照片我还存着。</div>
+    </div>
+
+    <div class="stop">
+      <div class="ic">🇬🇧</div>
+      <div class="cap">你一直叫我去英国找你。<br><b>我一直没去，都记着呢。</b></div>
+    </div>
+
+  </div>
+
+  <div class="rpbox">
+    <div class="rp" id="rp" onclick="openRP()">
+      <div class="flap"></div>
+      <div class="seal">福</div>
+      <div class="lb">点 一 下</div>
+      <div class="money">¥ 心意</div>
+    </div>
+    <div class="rphint">红包我另发在微信里了，点开去领。</div>
+  </div>
+
+  <div class="sign">
+    愿你今年想要的，慢慢都到手。
+    <div class="n">— 谷雨轩 —</div>
+  </div>
+</div>
+
+<script>
+  // 星点
+  const sb = document.getElementById('stars');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 1.8 + 0.6;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDuration = (2.4 + Math.random() * 4) + 's';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    sb.appendChild(s);
+  }
+
+  // 飘雪
+  const cv = document.getElementById('snow');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [];
+  function resize(){
+    W = cv.width = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 70; i++) {
+    flakes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.9 + 0.7,
+      vy: Math.random() * 0.55 + 0.25,
+      vx: Math.random() * 0.36 - 0.18,
+      a: Math.random() * 0.55 + 0.3
+    });
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.vy;
+      f.x += f.vx;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x < -6) f.x = W + 6;
+      if (f.x > W + 6) f.x = -6;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // 路径节点逐个出现
+  const stops = document.querySelectorAll('.stop');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 140);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.25 });
+  stops.forEach(s => io.observe(s));
+
+  function openRP(){
+    const rp = document.getElementById('rp');
+    rp.classList.add('open');
+  }
+</script>
+</body>
+</html>
