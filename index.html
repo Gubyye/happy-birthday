@@ -174,7 +174,10 @@
 </head>
 <body class="locked">
 <div id="intro">
-  <video id="bv" src="bear_lite.mp4" muted playsinline autoplay preload="auto"></video>
+  <video id="bv" muted playsinline autoplay preload="auto">
+    <source src="bear_lite.webm" type="video/webm">
+    <source src="bear_lite.mp4" type="video/mp4">
+  </video>
   <div class="snd" id="snd" onclick="toggleSound(event)">🔇</div>
   <div class="skip" onclick="closeIntro()">点一下跳过</div>
 </div>
@@ -337,6 +340,7 @@
   bv.addEventListener('ended', closeIntro);
   bv.addEventListener('error', closeIntro);
   setTimeout(() => { if (bv.paused) bv.play().catch(() => {}); }, 300);
+  setTimeout(() => { if (bv.readyState < 2) closeIntro(); }, 4000);
   setTimeout(closeIntro, 20000);
   function toggleSound(e){
     e.stopPropagation();
