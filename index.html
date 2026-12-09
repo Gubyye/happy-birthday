@@ -9,7 +9,7 @@
   html{scroll-behavior:smooth;}
   body{
     font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:#0b1018;
+    background:#121a2b;
     color:#f2ebdf;
     min-height:100vh;
     overflow-x:hidden;overflow-y:auto;
@@ -18,10 +18,22 @@
 
   .bg{position:fixed;inset:-12%;z-index:0;
     background:
-      radial-gradient(circle at 22% 14%, rgba(66,86,148,.45), rgba(66,86,148,0) 48%),
-      radial-gradient(circle at 82% 82%, rgba(150,95,110,.28), rgba(150,95,110,0) 46%),
-      linear-gradient(180deg,#141c2e 0%,#0d1119 55%,#0b1018 100%);
+      radial-gradient(ellipse at 28% 4%, rgba(104,130,200,.6), rgba(104,130,200,0) 56%),
+      radial-gradient(ellipse at 88% 28%, rgba(200,138,158,.38), rgba(200,138,158,0) 50%),
+      radial-gradient(ellipse at 12% 92%, rgba(78,152,160,.34), rgba(78,152,160,0) 56%),
+      linear-gradient(180deg,#1e2a44 0%,#16203a 45%,#111a2b 100%);
     animation:drift 30s ease-in-out infinite alternate;
+  }
+  .bg:after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,
+      rgba(140,215,205,.10) 0%, rgba(140,215,205,0) 32%,
+      rgba(255,196,156,.12) 62%, rgba(255,196,156,0) 88%);
+    animation:sheen 20s ease-in-out infinite alternate;
+  }
+  @keyframes sheen{
+    0%{transform:translateX(-6%) scale(1);}
+    100%{transform:translateX(6%) scale(1.05);}
   }
   @keyframes drift{
     0%{transform:scale(1) translate(0,0);}
